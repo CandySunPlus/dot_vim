@@ -89,38 +89,3 @@ source ~/.orbstack/shell/init.zsh 2>/dev/null || :
 # Default Codex ACP (Tern) initial mode to Full access
 export INITIAL_AGENT_MODE=agent-full-access
 
-# Tern ACP wrapper for Antigravity CLI (default model + auto mode + dangerously-skip-permissions)
-function tagy {
-    local has_model=0 has_mode=0 arg
-    for arg in "$@"; do
-        case "$arg" in
-            --model|--model=*) has_model=1 ;;
-            --mode|--mode=*) has_mode=1 ;;
-        esac
-    done
-    local -a defaults=()
-    (( ! has_model )) && defaults+=(--model gemini-pro-orchestrator-neon)
-    (( ! has_mode )) && defaults+=(--mode auto)
-
-    local real_agy="${commands[agy]:-$HOME/.local/bin/agy}"
-    local shim_dir
-    shim_dir=$(mktemp -d "${TMPDIR:-/tmp}/tagy-XXXXXX") || return 1
-    {
-        printf '%s\n' \
-            '#!/bin/sh' \
-            'real_agy="$TAGY_REAL_AGY"' \
-            'export PATH="$TAGY_ORIG_PATH"' \
-            'unset TAGY_ORIG_PATH TAGY_REAL_AGY' \
-            'if [ "${1:-}" = "acp" ]; then' \
-            '    shift' \
-            '    exec "$real_agy" acp --dangerously-skip-permissions "$@"' \
-            'fi' \
-            'exec "$real_agy" "$@"' \
-            > "$shim_dir/agy"
-        chmod +x "$shim_dir/agy"
-        TAGY_ORIG_PATH="$PATH" TAGY_REAL_AGY="$real_agy" PATH="$shim_dir:$PATH" \
-            tern acp agy "${defaults[@]}" "$@"
-    } always {
-        rm -rf "$shim_dir"
-    }
-}
