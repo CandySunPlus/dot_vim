@@ -55,6 +55,12 @@ return {
     -- client specific configuration can also go in `lsp/` in your configuration root (see `:h lsp-config`)
     config = {
       -- ["*"] = { capabilities = {} }, -- modify default LSP client settings such as capabilities
+      taplo = {
+        root_dir = function(bufnr, on_dir)
+          local fname = vim.api.nvim_buf_get_name(bufnr)
+          on_dir(vim.fs.root(bufnr, { ".taplo.toml", "taplo.toml", ".git" }) or (fname ~= "" and vim.fs.dirname(fname) or nil))
+        end,
+      },
     },
     -- customize how language servers are attached
     handlers = {
