@@ -7,10 +7,11 @@ local function tern_remote_clipboard()
   local pbcopy = vim.fn.exepath "pbcopy"
   if not pbcopy:lower():find "tern/remote%-bin" then return nil end
 
+  local osc52_copy = require("vim.ui.clipboard.osc52").copy "+"
   local cache
   local function copy(lines, regtype)
     cache = { lines, regtype }
-    vim.system({ pbcopy }, { stdin = table.concat(lines, "\n") })
+    osc52_copy(lines)
   end
   local function paste()
     if cache then return cache end
@@ -18,7 +19,7 @@ local function tern_remote_clipboard()
   end
 
   return {
-    name = "tern-remote-pbcopy",
+    name = "tern-remote-osc52",
     copy = { ["+"] = copy, ["*"] = copy },
     paste = { ["+"] = paste, ["*"] = paste },
   }
