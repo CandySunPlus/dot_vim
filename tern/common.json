@@ -1,0 +1,107 @@
+{
+  "theme": "Dark",
+  "theme_dark": "dark-catppuccin",
+  "cursor": {
+    "programs": true,
+    "smooth_blink": true,
+    "glide": 40,
+    "trail": "warp",
+    "pulse": "sonic_boom",
+    "blink": true,
+    "composer": true,
+    "editors": true,
+    "terminals": true
+  },
+  "bell_ripple": true,
+  "link_target": "Browser",
+  "font_family": "IosevkaCustom Nerd Font Mono,Sarasa Term SC",
+  "font_family_bold": "IosevkaCustom Nerd Font Mono,Sarasa Term SC",
+  "font_family_italic": "IosevkaCustom Nerd Font Mono,Sarasa Term SC",
+  "font_family_bold_italic": "IosevkaCustom Nerd Font Mono,Sarasa Term SC",
+  "ui_font": "Sarasa Term SC",
+  "code_font": "IosevkaCustom Nerd Font Mono,Sarasa Term SC",
+  "tabs": "Vertical",
+  "tabs_autohide": true,
+  "tabs_resizable": true,
+  "global_tab_numbers": true,
+  "pane_headers": "Split",
+  "widgets": [
+    {
+      "id": "cwd"
+    },
+    {
+      "id": "agents"
+    },
+    {
+      "id": "spacer"
+    },
+    {
+      "id": "cpu"
+    },
+    {
+      "id": "memory"
+    },
+    {
+      "id": "network"
+    },
+    {
+      "id": "version"
+    },
+    {
+      "id": "clock"
+    }
+  ],
+  "widget_look": "divided",
+  "plugins_disabled": [
+    "overseer"
+  ],
+  "surface_fold_thinking": true,
+  "composer_text": "Markdown",
+  "file_tree": {
+    "open": true
+  },
+  "carly": {
+    "model": "@default"
+  },
+  "agents": {
+    "auto_acp": true,
+    "keep_tui": [
+      "claude",
+      "copilot"
+    ]
+  },
+  "keybinds": {
+    "ctrl+a>\"": [],
+    "ctrl+a>-": "split_down",
+    "ctrl+a>h": "focus_pane:left",
+    "ctrl+a>j": "focus_pane:down",
+    "ctrl+a>k": "focus_pane:up",
+    "ctrl+a>l": "focus_pane:right",
+    "ctrl+a>shift+\\": "split_right",
+    "ctrl+a>t": "find_pane"
+  },
+  "keymap": "tmux",
+  "keymap_prefix": "ctrl+a",
+  "font_size": 13,
+  "font_weight": 400,
+  "density": "Compact",
+  "unfocused_dim": 20,
+  "padding_x": 10,
+  "padding_y": 10,
+  "adjust_cell_width": 0,
+  "adjust_cell_height": 0,
+  "scrollbar": "auto",
+  "smooth_scroll": true,
+  "scroll_speed": 100,
+  "scrollback_lines": 200000,
+  "overscroll": true,
+  "tab_slide": true,
+  "prompt_style": "imported",
+  "surface_chat": "Reader",
+  "surface_diffs": "Inline",
+  "surface_fold_work": true,
+  "surface_tab_width": 3,
+  "surface_thought_lines": 1,
+  "surface_wrap": true,
+  "chat_width": "Standard"
+}

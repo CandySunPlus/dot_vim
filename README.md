@@ -18,3 +18,14 @@ curl -fLo ~/.vim/autoload/plug.vim --create-dirs \
 3. 运行目录中的 install.sh
 4. 如果只想用最简模式，可以直接建立 vim_tiny_rc 到 ~/.vimrc 的软链接
 5. 打开 vim，运行 :PlugInstall
+
+## Tern 终端
+
+需要 Python 3.8+，Windows 可将 `python3` 换成 `py -3`。
+
+- 拉取后运行 `python3 tern/sync.py apply`（`install.sh` 已包含），然后在 Tern 中选择 **Reload settings**。这会替换整份 `settings.json`，有变化时先在原目录备份。首次使用前先保存本机需要保留的设置。
+- 在 Tern 中改完设置后，运行 `python3 tern/sync.py export`，检查 `git diff -- tern` 再提交，避免同步凭据和机器路径。
+
+`common.json` 保存公共设置，`macos.json`、`linux.json`、`windows.json` 按顶层字段覆盖。Shell、链接修饰键、窗口和渲染选项以及已有的平台覆盖只导出到当前平台，其余设置默认共享。Linux 和 Windows 初始使用系统默认 Shell。字体需自行安装。
+
+脚本按[官方目录](https://docs.stencil.so/tern/concepts/packages.html#directories)定位配置，优先使用 `TERN_CONFIG_DIR`。只同步 `settings.json`，不涉及会话、主机密钥或插件数据。
