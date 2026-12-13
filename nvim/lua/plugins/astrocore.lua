@@ -4,9 +4,8 @@
 --       as this provides autocomplete and documentation while editing
 
 local function tern_remote_clipboard()
-  if vim.fn.has "mac" ~= 1 then return nil end
   local pbcopy = vim.fn.exepath "pbcopy"
-  if not pbcopy:find "Tern/remote%-bin" then return nil end
+  if not pbcopy:lower():find "tern/remote%-bin" then return nil end
 
   local cache
   local function copy(lines, regtype)
