@@ -1,0 +1,43 @@
+composer:
+  shape: claude
+theme:
+  dark: dark-catppuccin
+  light: light-catppuccin
+update:
+  auto: true
+setupVersion: 3
+task:
+  agentModelOverrides:
+    scout: "@smol"
+    sonic: "@smol"
+    task: "@default"
+    expert: "@slow"
+    reviewer: "@slow"
+    security-reviewer: "@slow"
+  maxEffort: high
+modelRoles:
+  default: google-ai-ultra/gemini-4-neon:high
+  smol: google-ai-ultra/gemini-4-hydrogen:high
+  slow: google-ai-ultra/gemini-4-carbon:high
+  advisor: google-ai-ultra/gemini-4-carbon:high
+tui:
+  vimMode: true
+  vimModeDisplay: text
+symbolPreset: nerd
+dev:
+  autoqaConsent: granted
+codexResets:
+  autoRedeemWeekly: "no"
+modelPresets:
+  codex:
+    modelRoles:
+      smol: google-ai-ultra/gemini-4-hydrogen:high
+      default: openai-codex/gpt-6.3-astra:medium
+      slow: openai-codex/gpt-6.3-astra:high
+      advisor: openai-codex/gpt-6.3-astra:high
+  gemini4:
+    modelRoles:
+      smol: google-ai-ultra/gemini-4-hydrogen:high
+      default: google-ai-ultra/gemini-4-neon:high
+      slow: google-ai-ultra/gemini-4-neon:high
+      advisor: google-ai-ultra/gemini-4-neon:high
