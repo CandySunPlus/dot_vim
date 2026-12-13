@@ -52,9 +52,6 @@
     }
   ],
   "widget_look": "divided",
-  "plugins_disabled": [
-    "overseer"
-  ],
   "surface_fold_thinking": true,
   "composer_text": "Markdown",
   "file_tree": {
