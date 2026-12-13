@@ -3,6 +3,28 @@
 -- NOTE: We highly recommend setting up the Lua Language Server (`:LspInstall lua_ls`)
 --       as this provides autocomplete and documentation while editing
 
+local function tern_remote_clipboard()
+  if vim.fn.has "mac" ~= 1 then return nil end
+  local pbcopy = vim.fn.exepath "pbcopy"
+  if not pbcopy:find "Tern/remote%-bin" then return nil end
+
+  local cache
+  local function copy(lines, regtype)
+    cache = { lines, regtype }
+    vim.system({ pbcopy }, { stdin = table.concat(lines, "\n") })
+  end
+  local function paste()
+    if cache then return cache end
+    return { vim.fn.getreg("0", 1, true), vim.fn.getregtype "0" }
+  end
+
+  return {
+    name = "tern-remote-pbcopy",
+    copy = { ["+"] = copy, ["*"] = copy },
+    paste = { ["+"] = paste, ["*"] = paste },
+  }
+end
+
 ---@type LazySpec
 return {
   "AstroNvim/astrocore",
@@ -57,6 +79,7 @@ return {
         -- This can be found in the `lua/lazy_setup.lua` file
         editorconfig = true,
         python3_host_prog = "~/.pyglobal/.venv/bin/python3",
+        clipboard = tern_remote_clipboard(),
       },
     },
     -- Mappings can be configured through AstroCore as well.
