@@ -12,7 +12,7 @@
     "editors": true,
     "terminals": true
   },
-  "bell_ripple": true,
+  "ripples": "full",
   "link_target": "Browser",
   "font_family": "IosevkaCustom Nerd Font Mono,Sarasa Term SC",
   "font_family_bold": "IosevkaCustom Nerd Font Mono,Sarasa Term SC",
@@ -54,6 +54,10 @@
   "widget_look": "divided",
   "surface_fold_thinking": true,
   "composer_text": "Markdown",
+  "files": {
+    "line_number_mode": "relative",
+    "vim_mode": true
+  },
   "file_tree": {
     "open": true
   },
@@ -81,7 +85,6 @@
   "keymap_prefix": "ctrl+a",
   "font_size": 13,
   "font_weight": 400,
-  "density": "Compact",
   "unfocused_dim": 20,
   "padding_x": 10,
   "padding_y": 10,

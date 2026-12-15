@@ -1,17 +1,15 @@
 {
-  "shell": "/opt/homebrew/bin/zsh",
   "link_click": "Command",
+  "shell": "/opt/homebrew/bin/zsh",
+  "msaa": "2x",
   "system_traffic_lights": true,
   "system_title_bar": false,
-  "msaa": "2x",
   "renderer": "auto",
   "opengl": false,
   "frame_rate": "display",
   "sync_to_display": true,
-  "material": "Clear",
   "opacity": 60,
   "blur": 56,
   "antialias": true,
-  "font_thicken": false,
   "font_thicken_strength": 255
 }
