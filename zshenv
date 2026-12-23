@@ -82,6 +82,7 @@ path=(
   $HOME/.cargo/bin
   $HOME/.go/bin
   $HOME/.dotnet/tools
+  $HOME/.local/share/nvim/mason/bin
   /usr/local/{bin,sbin}
   $path
 )

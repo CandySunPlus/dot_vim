@@ -16,10 +16,11 @@ task:
     security-reviewer: "@slow"
   maxEffort: high
 modelRoles:
-  default: google-ai-ultra/gemini-4-neon:high
-  smol: google-ai-ultra/gemini-4-hydrogen:high
-  slow: google-ai-ultra/gemini-4-carbon:high
-  advisor: google-ai-ultra/gemini-4-carbon:high
+  smol: google-ai-ultra/gemini-helium:high
+  default: google-ai-ultra/gemini-4-neon:medium
+  slow: google-ai-ultra/gemini-4-neon:high
+  advisor: google-ai-ultra/gemini-4-neon:high
+  commit: deepseek/deepseek-flash:high
 tui:
   vimMode: true
   vimModeDisplay: text
@@ -31,13 +32,15 @@ codexResets:
 modelPresets:
   codex:
     modelRoles:
-      smol: google-ai-ultra/gemini-4-hydrogen:high
+      smol: google-ai-ultra/gemini-helium:high
       default: openai-codex/gpt-6.3-astra:medium
       slow: openai-codex/gpt-6.3-astra:high
       advisor: openai-codex/gpt-6.3-astra:high
+      commit: deepseek/deepseek-flash:high
   gemini4:
     modelRoles:
-      smol: google-ai-ultra/gemini-4-hydrogen:high
-      default: google-ai-ultra/gemini-4-neon:high
+      smol: google-ai-ultra/gemini-helium:high
+      default: google-ai-ultra/gemini-4-neon:medium
       slow: google-ai-ultra/gemini-4-neon:high
       advisor: google-ai-ultra/gemini-4-neon:high
+      commit: deepseek/deepseek-flash:high
