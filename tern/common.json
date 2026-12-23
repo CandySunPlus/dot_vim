@@ -1,6 +1,7 @@
 {
   "theme": "Dark",
-  "theme_dark": "dark-catppuccin",
+  "theme_dark": "catppuccin",
+  "theme_light": "catppuccin",
   "cursor": {
     "programs": true,
     "smooth_blink": true,
@@ -30,10 +31,19 @@
       "id": "cwd"
     },
     {
+      "id": "git"
+    },
+    {
+      "id": "lsp"
+    },
+    {
       "id": "agents"
     },
     {
       "id": "spacer"
+    },
+    {
+      "id": "status"
     },
     {
       "id": "cpu"
@@ -52,14 +62,12 @@
     }
   ],
   "widget_look": "divided",
+  "command_blocks": true,
   "surface_fold_thinking": true,
   "composer_text": "Markdown",
   "files": {
     "line_number_mode": "relative",
     "vim_mode": true
-  },
-  "file_tree": {
-    "open": true
   },
   "carly": {
     "model": "@default"
@@ -83,6 +91,7 @@
   },
   "keymap": "tmux",
   "keymap_prefix": "ctrl+a",
+  "quick_hotkey": "alt+shift+`",
   "font_size": 13,
   "font_weight": 400,
   "unfocused_dim": 20,
@@ -97,7 +106,6 @@
   "overscroll": true,
   "tab_slide": true,
   "prompt_style": "imported",
-  "surface_chat": "Reader",
   "surface_diffs": "Inline",
   "surface_fold_work": true,
   "surface_tab_width": 3,
