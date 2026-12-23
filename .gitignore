@@ -2,3 +2,4 @@ lvim/plugin
 lvim/lazy-lock.json
 .luarc.json
 nvim/lazy-lock.json
+omp.config.yml.lock
