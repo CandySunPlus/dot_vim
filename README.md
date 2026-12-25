@@ -29,3 +29,11 @@ curl -fLo ~/.vim/autoload/plug.vim --create-dirs \
 `common.json` 保存公共设置，`macos.json`、`linux.json`、`windows.json` 按顶层字段覆盖。Shell、链接修饰键、窗口和渲染选项以及已有的平台覆盖只导出到当前平台，其余设置默认共享。Linux 和 Windows 初始使用系统默认 Shell。字体需自行安装。
 
 脚本按[官方目录](https://docs.stencil.so/tern/concepts/packages.html#directories)定位配置，优先使用 `TERN_CONFIG_DIR`。只同步 `settings.json`，不涉及会话、主机密钥或插件数据。
+
+## Agent 项目规则
+
+`AGENTS.md` 保存跨项目通用的 `Architecture & Design` 模板。在任意项目目录中运行 `init-agent`（或 `init_agent`，定义于 `zshrc`）即可按需写入当前目录：
+
+- 目录中无 `AGENTS.md` 时，复制模板生成 `./AGENTS.md`；
+- 目录中已有 `AGENTS.md` 且不含 `## Architecture & Design` 时，自动在末尾追加；
+- 已包含该章节时直接跳过（幂等）。

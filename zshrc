@@ -35,6 +35,33 @@ function proxy {
 }
 
 alias unproxy="unset http_proxy; unset https_proxy; unset all_proxy;"
+
+# init project AGENTS.md from dot_vim template
+DOT_VIM_DIR="${${(%):-%x}:A:h}"
+function init_agent {
+    local src="$DOT_VIM_DIR/AGENTS.md"
+    local dst="$PWD/AGENTS.md"
+    if [[ ! -f "$src" ]]; then
+        echo "AGENTS.md template not found: $src" >&2
+        return 1
+    fi
+    if [[ -e "$dst" ]]; then
+        if command grep -qF "## Architecture & Design" "$dst"; then
+            echo "AGENTS.md already contains '## Architecture & Design'"
+            return 0
+        fi
+        if [[ -s "$dst" ]]; then
+            [[ -n "$(tail -c 1 "$dst")" ]] && printf '\n' >> "$dst"
+            printf '\n' >> "$dst"
+        fi
+        command cat "$src" >> "$dst"
+        echo "Appended Architecture & Design to $dst"
+    else
+        command cp "$src" "$dst"
+        echo "Created $dst"
+    fi
+}
+alias init-agent="init_agent"
 alias ls="lsd"
 alias aws="aws --endpoint-url https://s3plus.vip.sankuai.com"
 alias mnpm="npm --registry=http://r.npm.sankuai.com \
