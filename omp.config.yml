@@ -20,7 +20,7 @@ modelRoles:
   default: google-ai-ultra/gemini-4-neon:medium
   slow: google-ai-ultra/gemini-4-neon:high
   advisor: google-ai-ultra/gemini-4-neon:high
-  commit: deepseek/deepseek-flash:high
+  commit: opencode-go/deepseek-v4.1-flash:high
 tui:
   vimMode: true
   vimModeDisplay: text
@@ -36,11 +36,11 @@ modelPresets:
       default: openai-codex/gpt-6.3-astra:medium
       slow: openai-codex/gpt-6.3-astra:high
       advisor: openai-codex/gpt-6.3-astra:high
-      commit: deepseek/deepseek-flash:high
+      commit: opencode-go/deepseek-v4.1-flash:high
   gemini4:
     modelRoles:
       smol: google-ai-ultra/gemini-helium:high
       default: google-ai-ultra/gemini-4-neon:medium
       slow: google-ai-ultra/gemini-4-neon:high
       advisor: google-ai-ultra/gemini-4-neon:high
-      commit: deepseek/deepseek-flash:high
+      commit: opencode-go/deepseek-v4.1-flash:high

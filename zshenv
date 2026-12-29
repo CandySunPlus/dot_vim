@@ -97,12 +97,21 @@ path=(
 export LESS='-F -g -i -M -R -S -w -X -z-4'
 
 export BAT_THEME="Catppuccin Mocha"
-export GH_TOKEN=$(gh auth token)
-export GITHUB_TOKEN=$(gh auth token)
+
+if [[ -z ${GH_TOKEN:-} && -z ${GITHUB_TOKEN:-} ]]; then
+  GH_TOKEN=$(gh auth token --hostname github.com 2>/dev/null) || unset GH_TOKEN
+fi
+
+if [[ -n ${GH_TOKEN:-} || -n ${GITHUB_TOKEN:-} ]]; then
+  export GH_TOKEN="${GH_TOKEN:-$GITHUB_TOKEN}"
+  export GITHUB_TOKEN="${GITHUB_TOKEN:-$GH_TOKEN}"
+fi
 
 # Set the Less input preprocessor.
 if (( $+commands[lesspipe.sh] )); then
   export LESSOPEN='| /usr/bin/env lesspipe.sh %s 2>&-'
 fi
+
+export TERN_ASK_MODEL="opencode-go/deepseek-v4.1-flash"
 
 . "$HOME/.cargo/env"
