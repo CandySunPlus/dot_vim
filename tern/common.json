@@ -43,7 +43,20 @@
       "id": "spacer"
     },
     {
-      "id": "status"
+      "id": "usage:openai-codex",
+      "style": "ring"
+    },
+    {
+      "id": "usage:google-antigravity",
+      "style": "ring"
+    },
+    {
+      "id": "usage:google-ai-ultra",
+      "style": "ring"
+    },
+    {
+      "id": "usage:opencode-go",
+      "style": "ring"
     },
     {
       "id": "cpu"
@@ -53,6 +66,9 @@
     },
     {
       "id": "network"
+    },
+    {
+      "id": "status"
     },
     {
       "id": "version"
